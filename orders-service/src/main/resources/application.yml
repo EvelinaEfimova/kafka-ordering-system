@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: orders-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092}
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.json.add.type.headers: false
+
+app:
+  kafka:
+    topics:
+      new: new_orders
+      payed: payed_orders
+      sent: sent_orders
+      dltSuffix: .DLT
+    partitions: ${KAFKA_PARTITIONS:3}
+    replicationFactor: 1
+    concurrency: ${CONCURRENCY:3}
+    partitionStrategy: ${APP_PARTITION_STRATEGY:key} # key | roundrobin
